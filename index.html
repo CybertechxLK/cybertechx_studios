@@ -245,6 +245,17 @@ footer{background:rgba(29,29,31,.85);color:var(--text-muted);text-align:center;p
 @media (max-width:600px){
   #packages .services-grid{grid-template-columns:1fr}
 }
+/* Footer: full width, a bit shorter */
+footer{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  max-width:none;
+  padding:1.6rem 1.5rem 1.4rem;
+}
+footer .social-links{margin-bottom:.9rem}
+footer .partners{margin-bottom:.9rem}
+html,body{overflow-x:hidden}
+
   </style>
 </head>
 <body>
@@ -374,7 +385,7 @@ footer{background:rgba(29,29,31,.85);color:var(--text-muted);text-align:center;p
       <!-- WEB DEVELOPMENT (replace with screenshots of your own sites) -->
       <div class="portfolio-item" data-cat="web">
         <span class="tag">Web</span>
-        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Landing page project">
+        <img src="https://lh3.google.com/u/0/d/1zQHIzHhxo1L4sWr98Y2Y0KGUjWwM_r9C=w1320-h642-iv1?auditContext=prefetch" alt="Landing page project">
         <div class="portfolio-overlay"><h3>Landing Pages</h3><p>Fast one-page sites that turn visitors into clients</p></div>
       </div>
       <div class="portfolio-item" data-cat="web">
@@ -576,6 +587,7 @@ footer{background:rgba(29,29,31,.85);color:var(--text-muted);text-align:center;p
   <a href="https://wa.me/94725345858" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
+  </section>
 
   <!-- Payment Banner (controlled by Firebase) -->
   <div id="payment-banner" style="display:none;"></div>
