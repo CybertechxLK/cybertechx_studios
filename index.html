@@ -256,6 +256,9 @@ footer .social-links{margin-bottom:.9rem}
 footer .partners{margin-bottom:.9rem}
 html,body{overflow-x:hidden}
 
+.portfolio-item[data-cat="web"][data-url]{cursor:pointer}
+.portfolio-item[data-cat="web"][data-url]:focus-visible{outline:2px solid var(--accent-color);outline-offset:3px}
+
   </style>
 </head>
 <body>
@@ -384,6 +387,7 @@ html,body{overflow-x:hidden}
 
       <!-- WEB DEVELOPMENT (replace with screenshots of your own sites) -->
       <div class="portfolio-item" data-cat="web">
+        <div class="portfolio-item" data-cat="web" data-url="https://methuz.rf.gd/"></div>
         <span class="tag">Web</span>
         <img src="https://lh3.google.com/u/0/d/1zQHIzHhxo1L4sWr98Y2Y0KGUjWwM_r9C=w1320-h642-iv1?auditContext=prefetch" alt="Landing page project">
         <div class="portfolio-overlay"><h3>Landing Pages</h3><p>Fast one-page sites that turn visitors into clients</p></div>
@@ -816,6 +820,15 @@ const animateIn = els => els.forEach((el, i) => {
     ],
     { duration: 650, delay: i * 90, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
   );
+});
+
+// Web portfolio cards: click opens the website
+document.querySelectorAll('.portfolio-item[data-cat="web"][data-url]').forEach(card => {
+  card.tabIndex = 0;
+  card.setAttribute("role", "link");
+  const open = () => window.open(card.dataset.url, "_blank", "noopener");
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
 });
 
 // Package tabs
