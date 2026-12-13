@@ -256,6 +256,7 @@ footer .social-links{margin-bottom:.9rem}
 footer .partners{margin-bottom:.9rem}
 html,body{overflow-x:hidden}
 
+
   </style>
 </head>
 <body>
@@ -394,8 +395,6 @@ html,body{overflow-x:hidden}
         <div class="portfolio-overlay"><h3>Business Websites</h3><p>Multi-page sites for small businesses</p></div>
       </div>
     </div> 
-
-  
 
   <!-- ===== PACKAGES ===== -->
   <section class="section" id="packages">
@@ -906,6 +905,59 @@ applyFilter("all", false);
     })();
     
   </script>
+
+  <!-- Light Christmas snow -->
+<script>
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const COUNT = 55;   // number of snowflakes (increase for more)
+  const cv = document.createElement("canvas");
+  cv.setAttribute("aria-hidden", "true");
+  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90";
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let w, h, flakes = [];
+
+  const flake = initial => {
+    const r = Math.random() * 2 + 0.8;
+    return {
+      x: Math.random() * w,
+      y: initial ? Math.random() * h : -10,
+      r, s: 0.4 + r * 0.3,
+      p: Math.random() * 6.28
+    };
+  };
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: COUNT }, () => flake(true));
+  }
+  addEventListener("resize", resize);
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.s;
+      f.p += 0.012;
+      f.x += Math.sin(f.p) * 0.5;
+      if (f.y > h + 10) flakes[i] = flake(false);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  frame();
+})();
+</script>
 
 </body>
 </html>
