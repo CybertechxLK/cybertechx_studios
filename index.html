@@ -549,18 +549,18 @@ html,body{overflow-x:hidden}
   <section class="section" id="contact">
     <h2>Contact Us</h2>
     <p>Reach out to us for inquiries and bookings. We're here to bring your vision to life.</p>
-    <form class="contact-form" id="contactForm">
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnpvvykd" method="POST">
       <div class="form-group">
         <label for="name">Name</label>
-        <input type="text" id="name" class="form-control" placeholder="Your name" required>
+        <input type="text" id="name" name="name" class="form-control" placeholder="Your name" required>
       </div>
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" class="form-control" placeholder="Your email">
+        <input type="email" id="email" name="email" class="form-control" placeholder="Your email (required)">
       </div>
       <div class="form-group">
         <label for="service">Service</label>
-        <select id="service" class="form-control">
+        <select id="service" name="service" class="form-control">
           <option>Video Editing</option>
           <option>Photo Editing</option>
           <option>Social Media Post Design</option>
@@ -570,10 +570,47 @@ html,body{overflow-x:hidden}
       </div>
       <div class="form-group">
         <label for="message">Message</label>
-        <textarea id="message" class="form-control" placeholder="Tell us about your project" required></textarea>
+        <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project" required></textarea>
       </div>
-      <button class="btn" type="submit">Send Message</button>
+      <button class="btn" type="submit" id="submitBtn">Send Message</button>
+      <p id="formStatus" style="margin-top:12px;"></p>
     </form>
+</section>
+
+<script>
+  const form = document.getElementById("contactForm");
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    status.textContent = "";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+
+      if (res.ok) {
+        status.style.color = "#4ade80";
+        status.textContent = "Message sent successfully! We'll get back to you soon. 🙌";
+        form.reset();
+      } else {
+        throw new Error("Failed");
+      }
+    } catch (err) {
+      status.style.color = "#f87171";
+      status.textContent = "Error occurred. Please try again.";
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Send Message";
+  });
+</script>
     <p style="margin-top:2rem;">Or reach us directly,</p>
     <a class="btn btn-outline" href="https://wa.me/94725345858" target="_blank" rel="noopener">
       <i class="fab fa-whatsapp"></i>   On WhatsApp
