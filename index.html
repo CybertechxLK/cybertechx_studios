@@ -573,20 +573,18 @@ html,body{overflow-x:hidden}
         <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project" required></textarea>
       </div>
       <button class="btn" type="submit" id="submitBtn">Send Message</button>
-      <p id="formStatus" style="margin-top:12px;"></p>
+    
     </form>
 </section>
 
 <script>
   const form = document.getElementById("contactForm");
   const btn = document.getElementById("submitBtn");
-  const status = document.getElementById("formStatus");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     btn.disabled = true;
     btn.textContent = "Sending...";
-    status.textContent = "";
 
     try {
       const res = await fetch(form.action, {
@@ -596,21 +594,26 @@ html,body{overflow-x:hidden}
       });
 
       if (res.ok) {
-        status.style.color = "#4ade80";
-        status.textContent = "Message sent successfully! We'll get back to you soon. 🙌";
+        btn.textContent = "Message Sent ✓";
+        btn.style.background = "#22c55e";
         form.reset();
       } else {
         throw new Error("Failed");
       }
     } catch (err) {
-      status.style.color = "#f87171";
-      status.textContent = "Error occurred. Please try again.";
+      btn.textContent = "Failed, Try Again";
+      btn.style.background = "#ef4444";
     }
 
-    btn.disabled = false;
-    btn.textContent = "Send Message";
+    // seconds 3kin passe button eka aye normal wenawa
+    setTimeout(() => {
+      btn.textContent = "Send Message";
+      btn.style.background = "";
+      btn.disabled = false;
+    }, 3000);
   });
 </script>
+
     <p style="margin-top:2rem;">Or reach us directly,</p>
     <a class="btn btn-outline" href="https://wa.me/94725345858" target="_blank" rel="noopener">
       <i class="fab fa-whatsapp"></i>   On WhatsApp
