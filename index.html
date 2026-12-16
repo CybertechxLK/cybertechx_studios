@@ -255,6 +255,10 @@ footer{
 footer .social-links{margin-bottom:.9rem}
 footer .partners{margin-bottom:.9rem}
 html,body{overflow-x:hidden}
+.btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
 
 
   </style>
@@ -595,7 +599,7 @@ html,body{overflow-x:hidden}
 
       if (res.ok) {
         btn.textContent = "Message Sent ✓";
-        btn.style.background = "#22c55e";
+        btn.style.background = "#6b7280";
         form.reset();
       } else {
         throw new Error("Failed");
@@ -612,6 +616,7 @@ html,body{overflow-x:hidden}
       btn.disabled = false;
     }, 3000);
   });
+
 </script>
 
     <p style="margin-top:2rem;">Or reach us directly,</p>
