@@ -936,6 +936,10 @@ applyFilter("all", false);
       });
 
       // Contact form -> opens WhatsApp with the filled details
+      // WhatsApp redirect eka poddak delay karanna
+setTimeout(() => {
+  window.open(whatsappURL, "_blank");
+}, 3300); // 3000 = seconds 3k
       document.getElementById("contactForm").addEventListener("submit", e => {
         e.preventDefault();
         const g = id => document.getElementById(id).value.trim();
