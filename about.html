@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pramuditha Denuwan | Founder &amp; CEO of Cybertechx LK</title>
+  <meta name="description" content="Pramuditha Denuwan - Sri Lankan tech creator, digital creator, video editor and cybersecurity enthusiast. Founder &amp; CEO of Cybertechx LK.">
+  <link rel="shortcut icon" type="image/png" href="cybertechx studios.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+:root{--blue:#0071e3;--light:#a1c4fd;--bg:#000;--card:rgba(28,28,30,.65);--text:#f5f5f7;--muted:#86868b;--line:#2c2c2e}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);letter-spacing:-0.022em;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* background */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#0a0f1f 0%,#000 70%)}
+.bg-fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;will-change:transform}
+.o1{width:min(520px,80vw);height:min(520px,80vw);background:#0071e3;top:-140px;left:-140px;animation:d1 22s ease-in-out infinite alternate}
+.o2{width:min(460px,75vw);height:min(460px,75vw);background:#6e3bff;bottom:-160px;right:-120px;animation:d2 26s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(35vw,30vh) scale(1.2)}}
+@keyframes d2{to{transform:translate(-40vw,-25vh) scale(1.15)}}
+
+/* frame */
+.frame{position:relative;height:100vh;height:100dvh;margin:0;padding:clamp(14px,3vh,28px)}
+.card{position:relative;height:100%;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem;padding:clamp(1.4rem,4vh,3rem) clamp(1.6rem,5vw,4.5rem)}
+.card::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,113,227,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,113,227,.07) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%)}
+.card>*{position:relative;z-index:1}
+
+.top{position:absolute!important;top:clamp(1rem,3vh,1.8rem);left:clamp(1.6rem,5vw,4.5rem);right:clamp(1.6rem,5vw,4.5rem);display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.top a{transition:color .3s}.top a:hover{color:var(--text)}
+.bottom{position:absolute!important;bottom:clamp(.9rem,2.6vh,1.6rem);left:clamp(1.6rem,5vw,4.5rem);right:clamp(1.6rem,5vw,4.5rem);display:flex;justify-content:space-between;font:.78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#5c5c61}
+
+/* left */
+.info{display:flex;flex-direction:column;gap:clamp(.55rem,1.8vh,1.2rem);min-width:0}
+.eyebrow{display:flex;align-items:center;gap:.8rem;font:.8rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2em;color:#5aa2ff}
+.eyebrow::before{content:'';width:34px;height:1px;background:#5aa2ff}
+h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-spacing:-0.035em;
+  background:linear-gradient(90deg,#fff,#a1c4fd,#fff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite}
+.tag{font-size:clamp(1rem,2.5vh,1.45rem);font-weight:300;color:#a1a1a6}
+.tag #rot{color:var(--light);border-right:2px solid var(--light);padding-right:3px;animation:caret .8s steps(1) infinite}
+.bio{font-size:clamp(.85rem,1.9vh,1rem);color:var(--muted);line-height:1.5;max-width:540px;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.35rem .85rem;border:1px solid var(--line);border-radius:980px;background:var(--card);font:.78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c7c7cc;transition:border-color .3s,transform .3s,background .3s}
+.chip:hover{border-color:var(--blue);background:rgba(0,113,227,.18);transform:translateY(-3px)}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:560px}
+.exp div{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s,transform .3s}
+.exp div:hover{border-color:var(--blue);transform:translateY(-3px)}
+.exp i{color:var(--blue);font-size:1.2rem;margin-top:.15rem}
+.exp b{display:block;font-size:.9rem;font-weight:600}
+.exp small{display:block;color:var(--muted);font-size:.74rem;line-height:1.35;margin-top:.15rem}
+.social{display:flex;flex-wrap:wrap;gap:.6rem}
+.social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:#c7c7cc;font-size:1.05rem;transition:all .3s}
+.social a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,113,227,.4)}
+
+/* right: avatar */
+.visual{display:grid;place-items:center}
+.avatar{position:relative;width:min(380px,44vh,100%);aspect-ratio:1;animation:float 6s ease-in-out infinite}
+.avatar .ring{position:absolute;inset:0;border-radius:50%;border:1px solid #1d2a44}
+.avatar .ring2{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(0,113,227,.35);animation:spin 40s linear infinite reverse}
+.avatar .orbit{position:absolute;inset:-14px;animation:spin 9s linear infinite}
+.avatar .orbit::after{content:'';position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#4f9bff;box-shadow:0 0 14px 3px rgba(79,155,255,.8)}
+.avatar .photo{position:absolute;inset:12px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#0f2a55,#060b18);display:grid;place-items:center;box-shadow:0 0 60px rgba(0,113,227,.25)}
+.avatar .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar .photo span{font-size:clamp(3rem,12vh,6rem);font-weight:800;color:#7fb2ff;letter-spacing:-0.04em}
+.avatar .photo img+span{display:none}
+.float-chip{position:absolute;padding:.4rem .9rem;border:1px solid var(--line);border-radius:980px;background:rgba(28,28,30,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.78rem;color:#e5e5ea;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.fc1{top:6%;left:-8%}.fc2{bottom:12%;right:-10%;animation-delay:-2s}.fc3{bottom:-2%;left:6%;animation-delay:-3.5s}
+.float-chip i{color:var(--blue);margin-right:.4rem}
+
+/* animations */
+.r{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.11s + .15s)}
+.visual.r{animation-name:pop}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:250% center}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1}}
+
+/* tablets & phones: stack and allow scrolling */
+@media (max-width:900px),(max-height:620px){
+  body{overflow:auto}
+  .frame{height:auto;min-height:100dvh}
+  .card{height:auto;grid-template-columns:1fr;gap:2.2rem;padding:4.2rem 1.4rem 4rem;text-align:left}
+  .visual{order:-1}
+  .avatar{width:min(260px,70vw)}
+  .fc1{left:-2%}.fc2{right:-2%}
+  .exp{grid-template-columns:1fr}
+  h1{font-size:clamp(2.2rem,11vw,3.4rem)}
+  .bio,.tag{font-size:1rem}
+}
+  </style>
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span>
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <main class="frame">
+    <section class="card">
+      <div class="top r" style="--i:0"><a href="index.html"><i class="fas fa-arrow-left"></i> Cybertechx Studios</a><a href="index.html#contact">Hire me</a></div>
+
+      <div class="info">
+        <div class="eyebrow r" style="--i:1">FOUNDER &amp; CEO · CYBERTECHX LK</div>
+        <h1 class="r" style="--i:2">Pramuditha<br>Denuwan</h1>
+        <div class="tag r" style="--i:3">I'm a <span id="rot">Tech Creator</span></div>
+        <p class="bio r" style="--i:4">Sri Lankan tech creator building Cybertechx LK around content creation and technology. Official brand: Cybertechx LK.</p>
+        <div class="chips r" style="--i:5">
+          <span class="chip">Graphic Design</span><span class="chip">Video Editing</span><span class="chip">Social Media</span><span class="chip">Media Direction</span><span class="chip">Content Creation</span><span class="chip">Technology</span><span class="chip">Cybersecurity</span>
+        </div>
+        <div class="exp r" style="--i:6">
+          <div><i class="fas fa-gamepad"></i><span><b>Media Director · Sparkaura Esports Club</b><small>Media direction, graphic design, video editing &amp; social media management</small></span></div>
+          <div><i class="fas fa-cube"></i><span><b>Media Director · Moon MC Minecraft Server</b><small>Media direction, design, video editing, promos &amp; social media</small></span></div>
+        </div>
+        <div class="social r" style="--i:7">
+          <a href="https://www.youtube.com/@Cybertechx-Lk" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@cybertechx_lk" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <!-- TODO: put your real Instagram link here -->
+          <a href="https://www.instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/cybetechx-lk-10a71b37b/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://globbook.com/P_D_P" target="_blank" rel="noopener" aria-label="Globbook"><i class="fas fa-globe"></i></a>
+          <a href="https://wa.me/94725345858" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:pramudithadenuwan@yahoo.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="visual r" style="--i:3">
+        <div class="avatar">
+          <span class="ring2"></span><span class="ring"></span><span class="orbit"></span>
+          <div class="photo">
+            <!-- Put your photo here: pramuditha.jpg -->
+            <img src="pramuditha.jpg" alt="Pramuditha Denuwan" onerror="this.remove()"><span>PD</span>
+          </div>
+          <span class="float-chip fc1"><i class="fas fa-video"></i>Video Editor</span>
+          <span class="float-chip fc2"><i class="fas fa-shield-halved"></i>Cybersecurity</span>
+          <span class="float-chip fc3"><i class="fas fa-photo-film"></i>Content Creator</span>
+        </div>
+      </div>
+
+      <div class="bottom r" style="--i:8"><span>cybertechxlk.site.je</span><span>&copy; 2026 Cybertechx Studios</span></div>
+    </section>
+  </main>
+
+  <div id="payment-banner" style="display:none;"></div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGU42VW6Y_t7QEVKc9UMNWndTrvsXD3ao",
+      authDomain: "paymentstatus-864be.firebaseapp.com",
+      databaseURL: "https://paymentstatus-864be-default-rtdb.firebaseio.com",
+      projectId: "paymentstatus-864be",
+      storageBucket: "paymentstatus-864be.firebasestorage.app",
+      messagingSenderId: "545311646631",
+      appId: "1:545311646631:web:6deed98bb0f6b0df8ccc82",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const paymentRef = db.ref("paymentStatus/paymentCleared");
+
+    paymentRef.on("value", (snapshot) => {
+      const cleared = snapshot.val();
+      let banner = document.getElementById("payment-banner");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "payment-banner";
+        document.body.appendChild(banner);
+      }
+      if (cleared === true || cleared === "true") {
+        banner.style.display = "none";
+        document.body.style.pointerEvents = "auto";
+      } else {
+        Object.assign(banner.style, {
+          display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
+          position: "fixed", top: "0", left: "0", width: "100%", height: "100%",
+          background: "linear-gradient(135deg, #ff0000, #4b0000)", color: "white",
+          fontSize: "1.5rem", fontWeight: "700", textAlign: "center", padding: "2rem",
+          zIndex: "99999", textShadow: "0 0 25px black", letterSpacing: "1px"
+        });
+        banner.innerHTML = `⚠️ PAYMENT REQUIRED — ACCESS DENIED ⚠️<br><span style="font-size:1rem;">Contact admin to unlock</span>`;
+        document.body.style.pointerEvents = "none";
+      }
+    });
+  </script>
+
+  <!-- Background particles -->
+  <script>
+    (() => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cv = document.getElementById("bg-canvas");
+      const ctx = cv.getContext("2d");
+      let w, h, dpr, pts = [];
+      const mouse = { x: -9999, y: -9999 };
+      const LINK = 130;
+
+      function resize() {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        w = innerWidth; h = innerHeight;
+        cv.width = w * dpr; cv.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.min(90, Math.floor((w * h) / 17000));
+        pts = Array.from({ length: n }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+          r: Math.random() * 1.6 + .6
+        }));
+      }
+      addEventListener("resize", resize);
+      addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      addEventListener("mouseleave", () => { mouse.x = mouse.y = -9999; });
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, 6.283);
+          ctx.fillStyle = "rgba(161,196,253,.7)";
+          ctx.fill();
+        }
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+            const d = Math.hypot(dx, dy);
+            if (d < LINK) {
+              ctx.strokeStyle = `rgba(0,113,227,${(1 - d / LINK) * .35})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+            }
+          }
+          const mx = pts[i].x - mouse.x, my = pts[i].y - mouse.y;
+          const md = Math.hypot(mx, my);
+          if (md < 170) {
+            ctx.strokeStyle = `rgba(161,196,253,${(1 - md / 170) * .6})`;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      resize();
+      frame();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const rot = document.getElementById("rot");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const words = ["Tech Creator", "Digital Creator", "Video Editor", "Cybersecurity Enthusiast"];
+      let wi = 0, ci = words[0].length, del = true;
+      (function tick() {
+        const word = words[wi];
+        ci += del ? -1 : 1;
+        rot.textContent = word.slice(0, ci);
+        let t = del ? 35 : 70;
+        if (!del && ci === word.length) { del = true; t = 1600; }
+        else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; t = 350; }
+        setTimeout(tick, t);
+      })();
+    })();
+  </script>
+</body>
+</html>

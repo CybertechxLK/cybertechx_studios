@@ -259,6 +259,28 @@ html,body{overflow-x:hidden}
   opacity: 1;
   cursor: not-allowed;
 }
+/* Footer: About Me link */
+.about-link{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:.9rem;padding:.45rem 1.2rem;
+  border:1px solid var(--border-color);border-radius:980px;
+  color:var(--text-light);text-decoration:none;font-size:.9rem;
+  transition:all .3s ease;
+}
+.about-link i{font-size:.75rem;transition:transform .3s ease}
+.about-link:hover{border-color:var(--accent-color);background:rgba(0,113,227,.15);color:#fff}
+.about-link:hover i{transform:translateX(4px)}
+
+/* Footer: icons + about pill together, bigger gap before copyright */
+footer .social-links{margin-bottom:.6rem}   /* icons <-> pill: small gap */
+.about-link{margin:0 0 .4rem}               /* pill sits right under the icons */
+/* Footer: smaller gap + divider line between the pill and copyright */
+footer .copyright{
+  margin-top:1.1rem;                        /* gap above the line */
+  padding-top:.9rem;                        /* gap below the line */
+  border-top:1px solid var(--border-color); /* thin divider */
+}
+
 
 
   </style>
@@ -645,9 +667,12 @@ html,body{overflow-x:hidden}
         <a href="https://globbook.com/P_D_P" aria-label="Globbook"><i class="fas fa-globe"></i></a>
         <a href="https://www.linkedin.com/in/cybetechx-lk-10a71b37b/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
       </div>
-     
+      <a class="about-link" href="about.html">Meet the creator behind Cybertechx <i class="fas fa-arrow-right"></i></a>
+      
       <div class="copyright">
-        &copy; 2026 Cybertechx Studios. All rights reserved.</div> 
+  &copy; 2026 Cybertechx Studios. All rights reserved.
+ 
+</div>
     </div>
   </footer>
 
