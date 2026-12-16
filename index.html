@@ -935,21 +935,7 @@ applyFilter("all", false);
         img.addEventListener("error", () => { img.style.visibility = "hidden"; img.parentElement.classList.add("img-fallback"); });
       });
 
-      // Contact form -> opens WhatsApp with the filled details
-    
-      document.getElementById("contactForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const g = id => document.getElementById(id).value.trim();
-        const text =
-          "Hello Cybertechx Studios!%0A" +
-          "Name: " + encodeURIComponent(g("name")) + "%0A" +
-          (g("email") ? "Email: " + encodeURIComponent(g("email")) + "%0A" : "") +
-          "Service: " + encodeURIComponent(g("service")) + "%0A" +
-          "Message: " + encodeURIComponent(g("message"));
-        window.open("https://wa.me/94725345858?text=" + text, "_blank", "noopener");
-
-        
-      });
+      
     })();
     
   </script>
