@@ -935,7 +935,19 @@ applyFilter("all", false);
         img.addEventListener("error", () => { img.style.visibility = "hidden"; img.parentElement.classList.add("img-fallback"); });
       });
 
-      
+      // Contact form -> opens WhatsApp with the filled details
+    
+      document.getElementById("contactForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const g = id => document.getElementById(id).value.trim();
+        const text =
+          "Hello Cybertechx Studios!%0A" +
+          "Name: " + encodeURIComponent(g("name")) + "%0A" +
+          (g("email") ? "Email: " + encodeURIComponent(g("email")) + "%0A" : "") +
+          "Service: " + encodeURIComponent(g("service")) + "%0A" +
+          "Message: " + encodeURIComponent(g("message"));
+        window.open("https://wa.me/94725345858?text=" + text, "_blank", "noopener");
+      });
     })();
     
   </script>
@@ -992,40 +1004,6 @@ applyFilter("all", false);
   frame();
 })();
 </script>
-<script>
-  // Contact form -> opens WhatsApp with the filled details
-  document.getElementById("contactForm").addEventListener("submit", function (e) {
-    e.preventDefault();
 
-    const form = e.target;
-    const btn = document.getElementById("submitBtn");
-    const g = id => document.getElementById(id).value.trim();
-
-    const text =
-      "Hello Cybertechx Studios!\n" +
-      "Name: " + g("name") + "\n" +
-      (g("email") ? "Email: " + g("email") + "\n" : "") +
-      "Service: " + g("service") + "\n" +
-      "Message: " + g("message");
-
-    const whatsappURL = "https://wa.me/94725345858?text=" + encodeURIComponent(text);
-
-    // Button eka "Message Sent" wenawa
-    btn.disabled = true;
-    btn.textContent = "Message Sent ✓";
-    btn.style.background = "#6b7280";
-
-    // Poddak delay ekakin passe WhatsApp open wenawa
-    setTimeout(function () {
-      window.open(whatsappURL, "_blank", "noopener");
-
-      // Button eka aye normal wenawa
-      form.reset();
-      btn.textContent = "Send Message";
-      btn.style.background = "";
-      btn.disabled = false;
-    }, 3500);
-  });
-</script>
 </body>
 </html>
