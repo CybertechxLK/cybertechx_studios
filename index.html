@@ -100,6 +100,7 @@ nav a:hover::after{width:100%}
 .btn-outline{background:transparent;border:2px solid var(--accent-color);color:var(--accent-color);box-shadow:none}
 .btn-outline:hover{background:var(--accent-color);color:var(--text-light)}
 
+
 .contact-form{max-width:600px;margin:3rem auto 0;text-align:left}
 .form-group{margin-bottom:1.5rem}
 .form-group label{display:block;margin-bottom:.5rem;font-weight:500;color:var(--text-light)}
@@ -319,6 +320,29 @@ footer .copyright{
   border-top:1px solid var(--border-color); /* thin divider */
 }
 
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 2px solid var(--accent-color);
+  color: #9ca3af;   /* gray */
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+}
+.btn.btn-outline:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
 
 
   </style>
@@ -679,18 +703,15 @@ footer .copyright{
 
 </script>
 
-    <p style="margin-top:2rem;">Or reach us directly,</p>
-    <a class="btn btn-outline" href="https://wa.me/94725345858" target="_blank" rel="noopener">
-      <i class="fab fa-whatsapp"></i>   On WhatsApp
-    </a>
-    <a class="btn btn-outline" href="mailto:pramudithadenuwan@yahoo.com">
-      <i class="fas fa-envelope"></i>   On Email
-    </a>
-  </section>
-
-  <a href="https://wa.me/94725345858" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+   <p style="margin-top:2rem;">Or reach us directly,</p>
+<div class="contact-links">
+  <a class="btn btn-outline" href="https://wa.me/94725345858" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i> On WhatsApp
   </a>
+  <a class="btn btn-outline" href="mailto:pramudithadenuwan@yahoo.com">
+    <i class="fas fa-envelope"></i> On Email
+  </a>
+</div>
   </section>
 
   <!-- Payment Banner (controlled by Firebase) -->
