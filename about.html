@@ -117,7 +117,7 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
   .visual{order:-1}
   .avatar{width:min(260px,70vw)}
   .fc1{left:-2%}.fc2{right:-2%}
-  .exp{grid-template-columns:1fr}
+  .exp{display:grid;grid-template-columns:1fr;gap:.8rem;max-width:560px}
   h1{font-size:clamp(2.2rem,11vw,3.4rem)}
   .bio,.tag{font-size:1rem}
 }
@@ -140,7 +140,7 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
         <p class="bio r" style="--i:4">Sri Lankan tech creator building CybertechX LK around content creation and technology. Founder of CybertechX Studios Which offers a professional portfolio for Video editing, Graphic Design and etc.</p>
         <p>Official brand: CybertechX LK.</p>
         <div class="chips r" style="--i:5">
-          <span class="chip">Graphic Design</span><span class="chip">Video Editing</span><span class="chip">Social Media</span><span class="chip">Media Direction</span><span class="chip">Content Creation</span><span class="chip">Technology</span>
+          <span class="chip">Video Editing</span><span class="chip">Graphic Design</span><span class="chip">Web Development</span><span class="chip">Media Direction</span><span class="chip">Content Creation</span><span class="chip">Technology</span>
         </div>
         <div class="exp r" style="--i:6">
           <div><i class="fas fa-gamepad"></i><span><b>Media Director ·<a href="https://sec.seticat.com/" target="_blank" rel="noopener" aria-label="Sparkaura Esports Club"> Sparkaura Esports Club </a> </b><small>Media direction, graphic design, video editing &amp; social media management</small></span></div>
@@ -178,49 +178,6 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
     </section>
   </main>
 
-  <div id="payment-banner" style="display:none;"></div>
-
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyCGU42VW6Y_t7QEVKc9UMNWndTrvsXD3ao",
-      authDomain: "paymentstatus-864be.firebaseapp.com",
-      databaseURL: "https://paymentstatus-864be-default-rtdb.firebaseio.com",
-      projectId: "paymentstatus-864be",
-      storageBucket: "paymentstatus-864be.firebasestorage.app",
-      messagingSenderId: "545311646631",
-      appId: "1:545311646631:web:6deed98bb0f6b0df8ccc82",
-    };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    const paymentRef = db.ref("paymentStatus/paymentCleared");
-
-    paymentRef.on("value", (snapshot) => {
-      const cleared = snapshot.val();
-      let banner = document.getElementById("payment-banner");
-      if (!banner) {
-        banner = document.createElement("div");
-        banner.id = "payment-banner";
-        document.body.appendChild(banner);
-      }
-      if (cleared === true || cleared === "true") {
-        banner.style.display = "none";
-        document.body.style.pointerEvents = "auto";
-      } else {
-        Object.assign(banner.style, {
-          display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
-          position: "fixed", top: "0", left: "0", width: "100%", height: "100%",
-          background: "linear-gradient(135deg, #ff0000, #4b0000)", color: "white",
-          fontSize: "1.5rem", fontWeight: "700", textAlign: "center", padding: "2rem",
-          zIndex: "99999", textShadow: "0 0 25px black", letterSpacing: "1px"
-        });
-        banner.innerHTML = `⚠️ PAYMENT REQUIRED — ACCESS DENIED ⚠️<br><span style="font-size:1rem;">Contact admin to unlock</span>`;
-        document.body.style.pointerEvents = "none";
-      }
-    });
-  </script>
 
   <!-- Background particles -->
   <script>
