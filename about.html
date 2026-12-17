@@ -31,11 +31,10 @@
   }
 }
 </script>
-  <style>
-:root{--blue:#0071e3;--light:#a1c4fd;--bg:#000;--card:rgba(28,28,30,.65);--text:#f5f5f7;--muted:#86868b;--line:#2c2c2e}
+<style>
+ :root{--blue:#0071e3;--light:#a1c4fd;--bg:#000;--card:rgba(28,28,30,.65);--text:#f5f5f7;--muted:#86868b;--line:#2c2c2e}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);letter-spacing:-0.022em;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);letter-spacing:-0.022em;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 
 /* background */
@@ -47,25 +46,27 @@ a{color:inherit;text-decoration:none}
 @keyframes d1{to{transform:translate(35vw,30vh) scale(1.2)}}
 @keyframes d2{to{transform:translate(-40vw,-25vh) scale(1.15)}}
 
-/* frame */
-.frame{position:relative;height:100vh;height:100dvh;margin:0;padding:clamp(14px,3vh,28px)}
-.card{position:relative;height:100%;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
-  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem; padding:clamp(3.2rem,8vh,4.5rem) clamp(1.6rem,5vw,4.5rem) clamp(2.6rem,6vh,3.5rem)}
+/* frame: card eka content ekata anuwa lokuwenawa, page eka scroll wenawa */
+.frame{position:relative;display:flex;min-height:100vh;min-height:100dvh;padding:clamp(14px,3vh,28px)}
+.card{position:relative;flex:1;border:1px solid var(--line);border-radius:28px;overflow:hidden;overflow:clip;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto 1fr auto;align-items:center;column-gap:2rem;row-gap:1.6rem;
+  padding:clamp(1.2rem,3vh,2rem) clamp(1.6rem,5vw,4.5rem)}
 .card::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(rgba(0,113,227,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,113,227,.07) 1px,transparent 1px);
   background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%)}
 .card>*{position:relative;z-index:1}
 
-.top{position:absolute!important;top:clamp(1rem,3vh,1.8rem);left:clamp(1.6rem,5vw,4.5rem);right:clamp(1.6rem,5vw,4.5rem);display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+/* top & bottom bars (normal flow, overlap wenne naha) */
+.top{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
 .top a{transition:color .3s}.top a:hover{color:var(--text)}
-.bottom{position:absolute!important;bottom:clamp(.9rem,2.6vh,1.6rem);left:clamp(1.6rem,5vw,4.5rem);right:clamp(1.6rem,5vw,4.5rem);display:flex;justify-content:space-between;font:.78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#5c5c61}
+.bottom{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;padding-top:.5rem;font:.78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#5c5c61}
 
 /* left */
-.info{display:flex;flex-direction:column;gap:clamp(.55rem,1.8vh,1.2rem);min-width:0}
+.info{display:flex;flex-direction:column;gap:clamp(.55rem,1.6vh,1.1rem);min-width:0}
 .eyebrow{display:flex;align-items:center;gap:.8rem;font:.8rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2em;color:#5aa2ff}
 .eyebrow::before{content:'';width:34px;height:1px;background:#5aa2ff}
-h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-spacing:-0.035em;
+h1{font-size:clamp(2.2rem,7.5vh,4.5rem);line-height:1.02;font-weight:800;letter-spacing:-0.035em;
   background:linear-gradient(90deg,#fff,#a1c4fd,#fff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite}
 .tag{font-size:clamp(1rem,2.5vh,1.45rem);font-weight:300;color:#a1a1a6}
 .tag #rot{color:var(--light);border-right:2px solid var(--light);padding-right:3px;animation:caret .8s steps(1) infinite}
@@ -73,18 +74,21 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chip{padding:.35rem .85rem;border:1px solid var(--line);border-radius:980px;background:var(--card);font:.78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c7c7cc;transition:border-color .3s,transform .3s,background .3s}
 .chip:hover{border-color:var(--blue);background:rgba(0,113,227,.18);transform:translateY(-3px)}
+
+/* role cards: column 1k, ekata ona tharam add karanna puluwan */
 .exp{display:grid;grid-template-columns:1fr;gap:.8rem;max-width:560px}
-.exp div{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s,transform .3s}
+.exp div{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .3s,transform .3s}
 .exp div:hover{border-color:var(--blue);transform:translateY(-3px)}
 .exp i{color:var(--blue);font-size:1.2rem;margin-top:.15rem}
 .exp b{display:block;font-size:.9rem;font-weight:600}
 .exp small{display:block;color:var(--muted);font-size:.74rem;line-height:1.35;margin-top:.15rem}
+
 .social{display:flex;flex-wrap:wrap;gap:.6rem}
 .social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:#c7c7cc;font-size:1.05rem;transition:all .3s}
 .social a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,113,227,.4)}
 
-/* right: avatar */
-.visual{display:grid;place-items:center}
+/* right: avatar (scroll karaddi sticky) */
+.visual{display:grid;place-items:center;align-self:start;position:sticky;top:clamp(1rem,6vh,3rem)}
 .avatar{position:relative;width:min(380px,44vh,100%);aspect-ratio:1;animation:float 6s ease-in-out infinite}
 .avatar .ring{position:absolute;inset:0;border-radius:50%;border:1px solid #1d2a44}
 .avatar .ring2{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(0,113,227,.35);animation:spin 40s linear infinite reverse}
@@ -95,7 +99,7 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
 .avatar .photo span{font-size:clamp(3rem,12vh,6rem);font-weight:800;color:#7fb2ff;letter-spacing:-0.04em}
 .avatar .photo img+span{display:none}
 .float-chip{position:absolute;padding:.4rem .9rem;border:1px solid var(--line);border-radius:980px;background:rgba(28,28,30,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.78rem;color:#e5e5ea;white-space:nowrap;animation:float 5s ease-in-out infinite}
-.fc1{top:6%;left:-8%}.fc2{bottom:12%;right:-10%;animation-delay:-2s}.fc3{bottom:-2%;left:6%;animation-delay:-3.5s}
+.fc1{top:6%;left:-8%}.fc2{bottom:12%;right:-6%;animation-delay:-2s}.fc3{bottom:-2%;left:6%;animation-delay:-3.5s}
 .float-chip i{color:var(--blue);margin-right:.4rem}
 
 /* animations */
@@ -109,15 +113,14 @@ h1{font-size:clamp(2.3rem,8.4vh,4.9rem);line-height:1.02;font-weight:800;letter-
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1}}
 
-/* tablets & phones: stack and allow scrolling */
-@media (max-width:900px),(max-height:620px){
-  body{overflow:auto}
-  .frame{height:auto;min-height:100dvh}
-  .card{height:auto;grid-template-columns:1fr;gap:2.2rem;padding:4.2rem 1.4rem 4rem;text-align:left}
-  .visual{order:-1}
+/* tablets & phones: stack */
+@media (max-width:900px){
+  .card{grid-template-columns:1fr;grid-template-rows:none;row-gap:2rem;padding:1.4rem 1.4rem 1.6rem}
+  .top{order:-2}
+  .visual{order:-1;position:static}
+  .bottom{order:99}
   .avatar{width:min(260px,70vw)}
   .fc1{left:-2%}.fc2{right:-2%}
-  .exp {grid-template-columns:1fr;gap:1rem}
   h1{font-size:clamp(2.2rem,11vw,3.4rem)}
   .bio,.tag{font-size:1rem}
 }
