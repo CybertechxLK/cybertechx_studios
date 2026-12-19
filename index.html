@@ -104,8 +104,10 @@ nav a:hover::after{width:100%}
 textarea.form-control{min-height:120px;resize:vertical}
 select.form-control{appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%2386868b" d="M6 8 0 0h12z"/></svg>');background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
 
-.whatsapp-float{position:fixed;width:60px;height:60px;bottom:25px;right:25px;background:#25d366;color:#FFF;border-radius:50px;text-align:center;font-size:30px;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:100;display:flex;align-items:center;justify-content:center;transition:all .3s ease;animation:pulse 2s infinite}
+.whatsapp-float{position:fixed;width:60px;height:60px;bottom:25px;right:25px;background:#25d366;color:#FFF;border-radius:50px;text-align:center;font-size:30px;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:100;display:flex;align-items:center;justify-content:center;transition:all .3s ease;animation:pulse 2s infinite,fabAppear .6s ease 1.4s backwards}
 .whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(37,211,102,.5)}
+@keyframes fabAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+
 
 footer{background:rgba(29,29,31,.85);color:var(--text-muted);text-align:center;padding:3rem 1.5rem;border-top:1px solid var(--border-color)}
 .footer-content{max-width:980px;margin:0 auto}
@@ -338,7 +340,15 @@ footer .copyright{
   background: var(--accent-color);
   color: #fff;
 }
-
+/* Smaller floating buttons */
+.whatsapp-float{width:48px;height:48px;font-size:24px;bottom:22px;right:22px}
+.cx-btn{width:48px!important;height:48px!important;font-size:1.2rem!important;right:22px!important;bottom:82px!important}
+.cx-panel{right:22px!important;bottom:142px!important}                                     /* chat window follows the button */
+@media (max-width:480px){
+  .whatsapp-float{right:16px;bottom:18px}
+  .cx-btn{right:16px;bottom:76px}
+  .cx-panel{right:16px;bottom:136px}
+}
 
   </style>
 </head>
@@ -708,6 +718,9 @@ footer .copyright{
   </a>
 </div>
   </section>
+  <a href="https://wa.me/94725345858" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
 
   <!-- Payment Banner (controlled by Firebase) -->
   <div id="payment-banner" style="display:none;"></div>
@@ -1081,6 +1094,311 @@ applyFilter("all", false);
 
   resize();
   frame();
+})();
+</script>
+
+<!-- ===== Cybertechx Mini Assistant ===== -->
+<!-- Paste this whole block just before </body> in index.html (and about.html if you want it there too). -->
+<!-- Needs Font Awesome (already on your site) and cybertechx studios.png in the same folder. -->
+<script>
+(() => {
+  const WA = "94725345858";
+  const EMAIL = "pramudithadenuwan@yahoo.com";
+
+  // ===== EDIT THIS: what the assistant knows =====
+  const KB = [
+    { k: ["hi","hello","hey","ayubowan","kohomada","hola","hii","yo","හායි","හෙලෝ","ආයුබෝවන්"],
+      a: "Hi there! 👋 I'm the Cybertechx assistant. Ask me about our services, prices or how to order.",
+      s: "Ayubowan! 🙏 Mama Cybertechx eke assistant. Obata mokakda karanna oney? Prices, services, ordering... mokak hari ahanna! 😊",
+      chips: ["Services","Packages & prices","Portfolio","Contact"] },
+    { k: ["how are you","kohomada innea","wadak nadda","how r u"],
+      a: "I'm doing great, thanks for asking! 😄 How can I help you today?",
+      s: "Mama hondin inne, thanks! 😄 Obata kohomada udaw karanna puluwan?",
+      chips: ["Services","Packages & prices"] },
+    { k: ["who are you","your name","bot","robot","ai","are you real","oya kawda"],
+      a: "I'm the little assistant bot of Cybertechx Studios 🤖💙 I can tell you about services, prices and ordering. For anything else, the team is on WhatsApp!",
+      s: "Mama Cybertechx Studios eke podi assistant bot ekak 🤖💙 Services, prices, ordering gana mama kiyannam. Wena ekak nam team eka WhatsApp eke inne!",
+      chips: ["Services","Contact"] },
+    { k: ["service","services","what do you do","mokada","mokakda","wada","work","offer","සේවා"],
+      a: "Here's what we do 😃<br>🎬 <b>Video editing</b><br>🎨 <b>Colour grading</b><br>🎵 <b>Audio enhancement</b><br>📷 <b>Photo editing</b><br>🖼 <b>Social media post design</b><br>🌐 <b>Basic web development</b><br><br>Pick one and I'll share the prices 👇",
+      s: "Hari hari! 😃 Api karanne:<br>🎬 <b>Video editing</b><br>🎨 <b>Colour grading</b><br>🎵 <b>Audio enhancement</b><br>📷 <b>Photo editing</b><br>🖼 <b>Social media post design</b><br>🌐 <b>Basic web development</b><br><br>Kamathi ekak thoranna, price eka kiyannam! 👇",
+      chips: ["Video prices","Photo prices","Social post prices","Web prices"] },
+    { k: ["video","reel","reels","tiktok","youtube","shorts","edit video","වීඩියෝ"],
+      a: "<b>Video editing packages</b> 🎬✨<br>🎞 <b>Mini</b>: LKR 1,500 – 3,000 (up to 1 min, 1–2 days)<br>🎬 <b>Basic</b>: LKR 3,000 – 5,000 (up to 3 min, 1 revision)<br>🎥 <b>Standard</b>: LKR 5,000+ (up to 5 min, text/graphics, 2 revisions)",
+      s: "Video edit nam hodama thaena awa! 🎬✨<br><br>🎞 <b>Mini</b>: LKR 1,500 – 3,000 (up to 1 min, 1–2 days)<br>🎬 <b>Basic</b>: LKR 3,000 – 5,000 (up to 3 min, 1 revision)<br>🎥 <b>Standard</b>: LKR 5,000+ (up to 5 min, text/graphics, 2 revisions)<br><br>Reels, TikTok, YouTube okkoma balaganna puluwan 😉",
+      chips: ["How to order","Revisions","Delivery time"] },
+    { k: ["photo","photos","retouch","retouching","background","picture","image edit","ෆොටෝ","පින්තූර"],
+      a: "<b>Photo editing packages</b> 📷✨<br>📷 <b>Starter</b>: LKR 1,500 – 2,500 (up to 5 photos)<br>🖼 <b>Pro</b>: LKR 3,000 – 5,000 (up to 10 photos, retouching)<br>✨ <b>Premium</b>: LKR 6,000+ (up to 20 photos, advanced edits)",
+      s: "Photo edit walata hari lassanata hadala denawa! 📷✨<br><br>📷 <b>Starter</b>: LKR 1,500 – 2,500 (up to 5 photos)<br>🖼 <b>Pro</b>: LKR 3,000 – 5,000 (up to 10 photos, retouching)<br>✨ <b>Premium</b>: LKR 6,000+ (up to 20 photos, advanced edits)",
+      chips: ["How to order","Revisions"] },
+    { k: ["social","post","posts","design","poster","flyer","banner","thumbnail","story","facebook","instagram"],
+      a: "<b>Social media design packages</b> 🎨🔥<br>📱 <b>Single post</b>: LKR 500 – 1,000<br>📅 <b>Monthly pack</b> (12 posts): LKR 6,000 – 9,000<br>🎯 <b>Brand pack</b> (20 posts + story templates): LKR 12,000+",
+      s: "Obe page ekata eye-catching posts hadamu! 🎨🔥<br><br>📱 <b>Single post</b>: LKR 500 – 1,000<br>📅 <b>Monthly pack</b> (12 posts): LKR 6,000 – 9,000<br>🎯 <b>Brand pack</b> (20 posts + story templates): LKR 12,000+",
+      chips: ["How to order","Delivery time"] },
+    { k: ["web","website","websites","landing","web development","site","වෙබ්"],
+      a: "<b>Web development packages</b> 🌐😎<br>🌐 <b>Landing page</b>: LKR 15,000 – 25,000<br>💼 <b>Business site</b> (up to 5 pages): LKR 30,000 – 50,000<br>🚀 <b>Custom site</b>: LKR 60,000+",
+      s: "Website ekak one nam mama thiyenawa! 🌐😎<br><br>🌐 <b>Landing page</b>: LKR 15,000 – 25,000<br>💼 <b>Business site</b> (up to 5 pages): LKR 30,000 – 50,000<br>🚀 <b>Custom site</b>: LKR 60,000+",
+      chips: ["How to order","Delivery time"] },
+    { k: ["price","prices","package","packages","cost","how much","rate","rates","mila","salli","kiyada","keeyada","gana","charge","මිල","කීයද"],
+      a: "Sure, let's talk prices! 💰 Which service do you need?",
+      s: "Ow ow, price balamu! 💰 Obata mona service ekakada one?",
+      chips: ["Video prices","Photo prices","Social post prices","Web prices"] },
+    { k: ["discount","christmas","offer","offers","cheap","less","adu","kapuma"],
+      a: "Any current offers are shown in the <a href='#packages'>Packages</a> section 🎄🎁 For a special price, message us on WhatsApp and we'll sort something out! 😊",
+      s: "Offers thiyenawanam page eke <a href='#packages'>Packages</a> section eke penenawa 🎄🎁 Special price ekak one nam WhatsApp eke kathakaranna, api balamu! 😊",
+      chips: ["Contact","Packages & prices"] },
+    { k: ["delivery","deliver","how long","time","days","ready","kiyak","dawas","kalaya"],
+      a: "⏱ Short video edits (Mini pack) take <b>1–2 days</b>. Bigger projects depend on the length and work involved, so message us on WhatsApp for an exact time 😉",
+      s: "⏱ Podi video edits (Mini pack) <b>dawas 1–2 k</b> athule denawa! Loku projects walata ganakam wenas wenawa, exact time ekak ahanna WhatsApp ekata message ekak danna 😉",
+      chips: ["Contact"] },
+    { k: ["revision","revisions","change","changes","fix","adjust"],
+      a: "✏️ Revisions depend on the package:<br>• Mini: 0<br>• Basic: 1<br>• Standard: 2<br>• Photo Pro: 2, Premium: 3",
+      s: "✏️ Revisions package ekata anuwa wenas wenawa:<br>• Mini: 0<br>• Basic: 1<br>• Standard: 2<br>• Photo Pro: 2, Premium: 3",
+      chips: ["Packages & prices"] },
+    { k: ["order","book","start","hire","buy","how to","ganna","oney","one","puluwan"],
+      a: "Ordering is easy! 🎉<br><br>1️⃣ Pick a package<br>2️⃣ Message us on WhatsApp or use the contact form<br>3️⃣ Send your files &amp; details<br>4️⃣ We edit and deliver 🚀",
+      s: "Order karanna lesi! 🎉<br><br>1️⃣ Obata hari package eka thoranna<br>2️⃣ WhatsApp eken ho contact form eken message ekak danna<br>3️⃣ Files saha details evanna<br>4️⃣ Api hadala deliver karanawa 🚀",
+      chips: ["Contact","Packages & prices"] },
+    { k: ["portfolio","sample","samples","work","example","examples","previous"],
+      a: "Check out our work in the <a href='index.html#portfolio'>Portfolio</a> section 👀 Video, photo, social posts and websites are all there 😍",
+      s: "Apage wada balanna <a href='index.html#portfolio'>Portfolio</a> section ekata yanna! 👀 Video, photo, social posts, websites okkoma thiyenawa 😍",
+      chips: ["Services","Contact"] },
+    { k: ["about","creator","owner","founder","who","pramuditha","ceo"],
+      a: "Cybertechx Studios is run by <b>Pramuditha Denuwan</b> 💙 founder &amp; CEO of Cybertechx LK. <a href='about.html'>Meet the creator →</a>",
+      s: "Cybertechx Studios hadapu aya <b>Pramuditha Denuwan</b> 💙 Cybertechx LK founder &amp; CEO. <a href='about.html'>Eyawa hamuwenna →</a>",
+      chips: ["Services","Contact"] },
+    { k: ["contact","whatsapp","email","number","phone","call","talk","message","human","reach"],
+      a: "Message us anytime! 💬<br><br>📱 <a href='https://wa.me/" + WA + "' target='_blank' rel='noopener'>Chat on WhatsApp</a><br>✉️ <a href='mailto:" + EMAIL + "'>" + EMAIL + "</a>",
+      s: "Apata message ekak danna! 💬<br><br>📱 <a href='https://wa.me/" + WA + "' target='_blank' rel='noopener'>WhatsApp eken kathakaranna</a><br>✉️ <a href='mailto:" + EMAIL + "'>" + EMAIL + "</a><br><br>Kalin hariyata reply karanawa! 😊",
+      chips: ["Packages & prices"] },
+    { k: ["thanks","thank","thx","ok","okay","great","nice","stuti","hari","wow","super"],
+      a: "You're welcome! 😄💙 Anything else I can help with?",
+      s: "Ahh, mokuth nehe! 😄💙 Thawa mokak hari udaw oney nam kiyanna!",
+      chips: ["Services","Packages & prices","Contact"] },
+    { k: ["bye","goodbye","see you","later"],
+      a: "See you soon! 👋😊 If you have an order, just message us on WhatsApp!",
+      s: "Hari hari, aye hamuwemu! 👋😊 Order ekak thiyenawa nam WhatsApp ekata message ekak danna!",
+      chips: ["Contact"] }
+  ];
+  const FALLBACK = {
+    en: "Hmm, I'm not sure about that one 😅 No worries, our team can answer it directly:",
+    si: "Hmm, eka mata therunne naha 😅 Eth awulak naha! Team eka direct reply karanawa:"
+  };
+
+  // ===== Language: English by default, Singlish when the visitor writes Singlish/Sinhala =====
+  let lang = "en";
+  const SINGLISH = new Set(["kohomada","mokakda","mokada","mokak","oya","oyata","mata","mama","api","oba","obe","mage","eka","ekak","ekata","oney","oni","ganna","kiyada","kiyak","kiyanna","mila","salli","puluwan","puluwanda","nadda","naha","nehe","dawas","karanna","denna","ahanna","thiyenawa","thiyanawa","wadak","lassana","hodai","hadanna","hadala","ayubowan","kohedha","ow","nam","nathnam","kalin","passe","mokakda"]);
+  const detectLang = text => {
+    if (/[\u0D80-\u0DFF]/.test(text)) return "si";
+    const words = text.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+    if (words.some(w => SINGLISH.has(w))) return "si";
+    return words.length >= 3 ? "en" : null;   // short messages keep the current language
+  };
+
+  // Quick-reply chip -> search phrase
+  const CHIP = {
+    "Video prices": "video", "Photo prices": "photo", "Social post prices": "social post", "Web prices": "website",
+    "How to order": "how to order", "Delivery time": "delivery", "Revisions": "revisions",
+    "Contact": "contact", "Packages & prices": "price"
+  };
+
+  const ICON_OPEN = '<i class="fas fa-comment-dots"></i>';
+  const ICON_CLOSE = '<i class="fas fa-xmark"></i>';
+
+  // ===== Styles =====
+  const css = document.createElement("style");
+  css.textContent = `
+  .cx-btn{position:fixed;right:25px;bottom:98px;z-index:8000;width:60px;height:60px;border:none;border-radius:50%;cursor:pointer;
+    background:#0071e3;color:#fff;font-size:1.5rem;display:grid;place-items:center;
+    box-shadow:0 4px 20px rgba(0,113,227,.45);transition:transform .3s,background .3s,box-shadow .3s;animation:cxPulse 2.4s infinite}
+  .cx-btn{ /* keep all your other properties; only the animation line changes */
+  animation:cxPulse 2.4s infinite, cxAppear .6s ease 1.4s backwards;
+}
+/* Chat button: smooth hover (pulse is now a separate ring) */
+.cx-btn{
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease !important;
+  animation:cxAppear .6s ease 1.4s backwards !important;   /* fade-in on load only */
+  will-change:transform;
+}
+.cx-btn::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(0,113,227,.6);pointer-events:none;
+  animation:cxRing 2.4s ease-out infinite;
+}
+@keyframes cxRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.cx-btn:hover{transform:scale(1.12);background:#0077ED;box-shadow:0 6px 25px rgba(0,113,227,.6)}
+.cx-btn:active{transform:scale(.95)}
+.cx-btn i{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cx-btn:hover i{transform:rotate(-8deg) scale(1.08)}
+@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  
+}
+@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  @keyframes cxPulse{0%{box-shadow:0 0 0 0 rgba(0,113,227,.65)}70%{box-shadow:0 0 0 12px rgba(0,113,227,0)}100%{box-shadow:0 0 0 0 rgba(0,113,227,0)}}
+  .cx-btn{animation:cxPulse 2.4s infinite, cxAppear .6s ease 1.2s both}
+@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+
+  .cx-panel{position:fixed;right:25px;bottom:170px;z-index:8000;width:350px;max-width:calc(100vw - 32px);height:490px;max-height:calc(100vh - 200px);
+    display:flex;flex-direction:column;overflow:hidden;border:1px solid #2c2c2e;border-radius:18px;
+    background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,113,227,.08);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-0.022em;color:#f5f5f7;
+    opacity:0;transform:translateY(18px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .cx-panel.open{opacity:1;transform:none;pointer-events:auto}
+
+  .cx-head{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;position:relative;
+    background:linear-gradient(135deg,rgba(0,0,0,.55),rgba(26,26,46,.7));border-bottom:1px solid #2c2c2e}
+  .cx-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#0071e3,#a1c4fd,transparent);opacity:.7}
+  .cx-ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#000;border:1px solid rgba(0,113,227,.55);box-shadow:0 0 14px rgba(0,113,227,.35)}
+  .cx-ava img{width:78%;height:78%;object-fit:contain}
+  .cx-head b{display:block;font-size:1rem;font-weight:600;
+    background:linear-gradient(90deg,#fff,#a1c4fd,#fff);background-size:300% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:cxShimmer 6s linear infinite}
+  @keyframes cxShimmer{to{background-position:300% center}}
+  .cx-head small{color:#86868b;font-size:.76rem}
+  .cx-head small::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158}
+  .cx-x{margin-left:auto;width:30px;height:30px;border:1px solid #2c2c2e;border-radius:50%;background:transparent;color:#86868b;cursor:pointer;transition:all .3s}
+  .cx-x:hover{background:#0071e3;border-color:#0071e3;color:#fff}
+
+  .cx-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;scroll-behavior:smooth}
+  .cx-msgs::-webkit-scrollbar{width:6px}.cx-msgs::-webkit-scrollbar-thumb{background:#2c2c2e;border-radius:6px}
+  .cx-m{max-width:86%;padding:.65rem .95rem;border-radius:16px;font-size:.92rem;line-height:1.5;font-weight:300;animation:cxIn .4s cubic-bezier(.2,.7,.2,1) both}
+  .cx-m b{font-weight:600;color:#fff}
+  .cx-m a{color:#a1c4fd;text-decoration:none;border-bottom:1px solid rgba(161,196,253,.4)}
+  .cx-bot{align-self:flex-start;background:rgba(44,44,46,.55);border:1px solid #2c2c2e;border-bottom-left-radius:4px;color:#e5e5ea}
+  .cx-me{align-self:flex-end;background:#0071e3;color:#fff;font-weight:400;border-bottom-right-radius:4px;box-shadow:0 4px 14px rgba(0,113,227,.3)}
+  @keyframes cxIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .cx-typing{display:flex;gap:4px;align-items:center;padding:.15rem 0}
+  .cx-typing i{width:7px;height:7px;border-radius:50%;background:#a1c4fd;animation:cxDot 1s infinite}
+  .cx-typing i:nth-child(2){animation-delay:.15s}.cx-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes cxDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+  .cx-chips{display:flex;flex-wrap:wrap;gap:.45rem;align-self:flex-start;animation:cxIn .4s ease both}
+  .cx-chip{padding:.4rem .9rem;border:1.5px solid #0071e3;border-radius:980px;background:transparent;color:#0071e3;font-size:.82rem;cursor:pointer;transition:all .3s ease}
+  .cx-chip:hover{background:#0071e3;color:#f5f5f7;transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,113,227,.35)}
+
+  .cx-form{display:flex;gap:.55rem;padding:.8rem;border-top:1px solid #2c2c2e;background:rgba(0,0,0,.25)}
+  .cx-in{flex:1;min-width:0;padding:.65rem 1rem;border:1px solid #2c2c2e;border-radius:12px;background:#1c1c1e;color:#f5f5f7;font-size:.92rem;outline:none;transition:border-color .3s,box-shadow .3s}
+  .cx-in::placeholder{color:#86868b}
+  .cx-in:focus{border-color:#0071e3;box-shadow:0 0 0 3px rgba(0,113,227,.2)}
+  .cx-send{width:42px;height:42px;flex:none;border:none;border-radius:50%;background:#0071e3;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,113,227,.3);transition:all .3s}
+  .cx-send:hover{background:#0077ED;transform:scale(1.08)}
+  @media (max-width:480px){.cx-btn{right:16px;bottom:92px}.cx-panel{right:16px;bottom:162px}}
+  @media (prefers-reduced-motion:reduce){.cx-btn,.cx-m,.cx-chips,.cx-head b{animation:none}}`;
+  document.head.appendChild(css);
+
+  // ===== Markup =====
+  const btn = document.createElement("button");
+  btn.className = "cx-btn";
+  btn.setAttribute("aria-label", "Open chat assistant");
+  btn.innerHTML = ICON_OPEN;
+
+  const panel = document.createElement("div");
+  panel.className = "cx-panel";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "Cybertechx assistant");
+  panel.innerHTML = `
+    <div class="cx-head">
+      <div class="cx-ava"><img src="cybertechx studios.png" alt="" onerror="this.style.display='none'"></div>
+      <div><b>Cybertechx Assistant</b><small>Online</small></div>
+      <button class="cx-x" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="cx-msgs"></div>
+    <form class="cx-form">
+      <input class="cx-in" placeholder="Ask about prices, services..." maxlength="200" autocomplete="off">
+      <button class="cx-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </form>`;
+  document.body.append(btn, panel);
+
+  const msgs = panel.querySelector(".cx-msgs");
+  const input = panel.querySelector(".cx-in");
+  let started = false, lastQ = "";
+
+  const scroll = () => { msgs.scrollTop = msgs.scrollHeight; };
+  const add = (content, who, asText) => {
+    const d = document.createElement("div");
+    d.className = "cx-m cx-" + who;
+    if (asText) d.textContent = content; else d.innerHTML = content;
+    msgs.appendChild(d);
+    scroll();
+    return d;
+  };
+  const chips = list => {
+    if (!list || !list.length) return;
+    const c = document.createElement("div");
+    c.className = "cx-chips";
+    list.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "cx-chip";
+      b.type = "button";
+      b.textContent = t;
+      b.onclick = () => { c.remove(); ask(t, true); };
+      c.appendChild(b);
+    });
+    msgs.appendChild(c);
+    scroll();
+  };
+
+  // Pick the best matching answer by keyword score
+  const find = q => {
+    q = " " + q.toLowerCase().replace(/[^a-z0-9\s\u0D80-\u0DFF]/g, " ") + " ";
+    let best = null, top = 0;
+    KB.forEach(item => {
+      let s = 0;
+      item.k.forEach(w => {
+        if (q.includes(" " + w + " ") || (w.length > 4 && q.includes(w))) s += w.split(" ").length;
+      });
+      if (s > top) { top = s; best = item; }
+    });
+    return best;
+  };
+
+  function ask(text, fromChip) {
+    text = text.trim();
+    if (!text) return;
+    add(text, "me", true);
+    if (!fromChip) { lastQ = text; lang = detectLang(text) || lang; }
+    const query = fromChip && CHIP[text] ? CHIP[text] : text;
+    const typing = add('<span class="cx-typing"><i></i><i></i><i></i></span>', "bot");
+    setTimeout(() => {
+      typing.remove();
+      const hit = find(query);
+      if (hit) {
+        add(lang === "si" ? hit.s : hit.a, "bot");
+        chips(hit.chips);
+      } else {
+        const msg = encodeURIComponent("Hi Cybertechx Studios! I have a question: " + lastQ);
+        add(FALLBACK[lang] + '<br>💬 <a href="https://wa.me/' + WA + '?text=' + msg + '" target="_blank" rel="noopener">Ask on WhatsApp</a>', "bot");
+        chips(["Services", "Packages & prices"]);
+      }
+    }, 550 + Math.random() * 350);
+  }
+
+  const open = () => {
+    panel.classList.add("open");
+    btn.innerHTML = ICON_CLOSE;
+    if (!started) {
+      started = true;
+      setTimeout(() => {
+        add("Hi there! 👋 I\'m the Cybertechx assistant. How can I help you today?", "bot");
+        chips(["Services", "Packages & prices", "Portfolio", "Contact"]);
+      }, 300);
+    }
+    setTimeout(() => input.focus(), 350);
+  };
+  const close = () => {
+    panel.classList.remove("open");
+    btn.innerHTML = ICON_OPEN;
+  };
+
+  btn.onclick = () => (panel.classList.contains("open") ? close() : open());
+  panel.querySelector(".cx-x").onclick = close;
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  panel.querySelector(".cx-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = input.value;
+    input.value = "";
+    ask(v, false);
+  });
 })();
 </script>
 
