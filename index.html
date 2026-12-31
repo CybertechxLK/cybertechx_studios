@@ -268,19 +268,19 @@ footer{background:rgba(29,29,31,.85);color:var(--text-muted);text-align:center;p
 .whatsapp-float:focus{text-decoration:none}
 
 /* Social posts: full image + blurred, dimmed copy as background */
-.portfolio-item[data-cat="design"]{background:#000}
-.portfolio-item[data-cat="design"]::before{
+.portfolio-item[data-cat="design"],.portfolio-item[data-cat="web"]{background:#000}
+.portfolio-item[data-cat="design"]::before,.portfolio-item[data-cat="web"]::before{
   content:"";position:absolute;inset:-30px;z-index:0;
   background:var(--bg) center/cover no-repeat;
   filter:blur(26px) brightness(.45) saturate(1.2);
 }
-.portfolio-item[data-cat="design"] img{
+.portfolio-item[data-cat="design"] img,.portfolio-item[data-cat="web"] img{
   position:relative;z-index:1;
   height:280px;            /* box height: change as you like */
   object-fit:contain;      /* keeps the real ratio, no cropping */
   filter:none;
 }
-.portfolio-item[data-cat="design"] .portfolio-overlay{z-index:2}
+.portfolio-item[data-cat="design"] .portfolio-overlay,.portfolio-item[data-cat="web"] .portfolio-overlay{z-index:2}
 #portfolio > a.btn{display:none}
 /* Packages: always 3 equal cards per row */
 #packages .services-grid{
@@ -371,7 +371,7 @@ footer .copyright{
 }
 
   footer .copyright{border-top:none;margin-top:.6rem;padding-top:0}
-  .portfolio-item[data-cat="video"] img,.portfolio-item[data-cat="web"] img{height:100%;min-height:200px}
+  .portfolio-item[data-cat="video"] img{height:100%;min-height:200px}
 #contact .about-link{margin:1.5rem 0 0}
 
 /* ================= UI THEME: misty glass ================= */
@@ -460,7 +460,7 @@ header nav a:hover{color:#fff;transform:translateX(-10px)}
 
 .portfolio-item{transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
 .portfolio-item:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(255,255,255,.45);box-shadow:0 34px 70px rgba(3,3,18,.5)}
-.portfolio-item[data-cat="design"]{background:#120e36}
+.portfolio-item[data-cat="design"],.portfolio-item[data-cat="web"]{background:#120e36}
 .portfolio-overlay{background:linear-gradient(to top,rgba(8,6,34,.94),transparent)}
 .tag,.ba-label{background:rgba(24,18,70,.6);color:#fff;border-color:var(--border-color)}
 .ba-handle{background:#fff;color:#14103a}
@@ -1107,7 +1107,7 @@ header nav a{font-size:.95rem}
     })();
 
     // Social posts: use each image as its own blurred background
-document.querySelectorAll('.portfolio-item[data-cat="design"]').forEach(item => {
+document.querySelectorAll('.portfolio-item[data-cat="design"], .portfolio-item[data-cat="web"]').forEach(item => {
   const img = item.querySelector("img");
   if (img) item.style.setProperty("--bg", `url("${img.src}")`);
 });
