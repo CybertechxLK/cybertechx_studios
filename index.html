@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="mkZkNOS8IW7TZnGLjNnmMJXceWCJQA2DGlQKMW0XxE4" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=G-TF5ZEJQ328"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TF5ZEJQ328"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-TF5ZEJQ328');
 </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CybertechX Studios | Creative Digital Solutions, Quality You Deserve</title>
-  <meta name="description" content="Professional video/photo editing, social media designs & web development services in Sri Lanka..">
+  <meta name="description" content="Professional video/photo editing, social media designs & web development services in Sri Lanka.">
   <link rel="shortcut icon" type="image/png" href="cybertechx studios.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -368,6 +369,9 @@ footer .copyright{
   .cx-panel{right:16px;bottom:136px}
 }
 
+  footer .copyright{border-top:none;margin-top:.6rem;padding-top:0}
+  .portfolio-item[data-cat="video"] img,.portfolio-item[data-cat="web"] img{height:100%;min-height:200px}
+#contact .about-link{margin:1.5rem 0 0}
   </style>
 </head>
 <body>
@@ -396,8 +400,8 @@ footer .copyright{
   </header>
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>Video Editing</span><span>Photo Editing</span><span>Social Media Posts</span><span>Color Grading</span><span>Web Development</span></span><span>Reels &amp; Shorts</span></span><span>Promos &amp; Events</span>
-    <span>Video Editing</span><span>Photo Editing</span><span>Social Media Posts</span><span>Color Grading</span><span>Web Development</span></span><span>Reels &amp; Shorts</span></span><span>Promos &amp; Events</span>
+    <span>Video Editing</span><span>Photo Editing</span><span>Social Media Posts</span><span>Color Grading</span><span>Web Development</span><span>Reels &amp; Shorts</span><span>Promos &amp; Events</span>
+    <span>Video Editing</span><span>Photo Editing</span><span>Social Media Posts</span><span>Color Grading</span><span>Web Development</span><span>Reels &amp; Shorts</span><span>Promos &amp; Events</span>
   </div></div>
 
   <!-- ===== SERVICES ===== -->
@@ -408,7 +412,7 @@ footer .copyright{
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-film"></i></div>
         <h3>Video Editing</h3>
-        <p>Professional Video Editing At Quality prices<br> editing with attention to pacing, storytelling, and visual flow.</p>
+        <p>Professional video editing at fair prices,<br>with attention to pacing, storytelling, and visual flow.</p>
       </div>
       
       <div class="service-card">
@@ -506,6 +510,8 @@ footer .copyright{
         <div class="portfolio-overlay"><h3>Business Websites</h3><p>Multi-page sites for small businesses</p></div>
       </div>
     </div> 
+
+  </section>
 
   <!-- ===== PACKAGES ===== -->
   <section class="section" id="packages">
@@ -667,7 +673,7 @@ footer .copyright{
       </div>
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" class="form-control" placeholder="Your email  (Required)">
+        <input type="email" id="email" name="email" class="form-control" placeholder="Your email" required>
       </div>
       <div class="form-group">
         <label for="service">Service</label>
@@ -686,7 +692,6 @@ footer .copyright{
       <button class="btn" type="submit" id="submitBtn">Send Message</button>
     
     </form>
-</section>
 
 <script>
   const form = document.getElementById("contactForm");
@@ -735,13 +740,13 @@ footer .copyright{
     <i class="fas fa-envelope"></i> On Email
   </a>
 </div>
+  <a class="about-link" href="about.html">Meet the creator behind CybertechX <i class="fas fa-arrow-right"></i></a>
   </section>
   <a href="https://wa.me/94725345858" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
 
-  <!-- Payment Banner (controlled by Firebase) -->
-  <div id="payment-banner" style="display:none;"></div>
+  
 
   <footer>
     <div class="footer-content">
@@ -754,7 +759,7 @@ footer .copyright{
         <a href="https://www.facebook.com/profile.php?id=61582222653775" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
 
       </div>
-      <a class="about-link" href="about.html">Meet the creator behind CybertechX <i class="fas fa-arrow-right"></i></a>
+      
       
       <div class="copyright">
   &copy; 2026 CybertechX Studios. All rights reserved.
@@ -763,9 +768,6 @@ footer .copyright{
     </div>
   </footer>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 
   <!-- Background particles -->
@@ -1046,20 +1048,6 @@ applyFilter("all", false);
       document.querySelectorAll(".portfolio-item img").forEach(img => {
         img.addEventListener("error", () => { img.style.visibility = "hidden"; img.parentElement.classList.add("img-fallback"); });
       });
-
-      // Contact form -> opens WhatsApp with the filled details
-    
-      document.getElementById("contactForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const g = id => document.getElementById(id).value.trim();
-        const text =
-          "Hello Cybertechx Studios!%0A" +
-          "Name: " + encodeURIComponent(g("name")) + "%0A" +
-          (g("email") ? "Email: " + encodeURIComponent(g("email")) + "%0A" : "") +
-          "Service: " + encodeURIComponent(g("service")) + "%0A" +
-          "Message: " + encodeURIComponent(g("message"));
-        window.open("https://wa.me/94725345858?text=" + text, "_blank", "noopener");
-      });
     })();
     
   </script>
@@ -1088,40 +1076,40 @@ applyFilter("all", false);
       s: "Mama Cybertechx Studios eke podi assistant bot ekak 🤖💙 Services, prices, ordering gana mama kiyannam. Wena ekak nam team eka WhatsApp eke inne!",
       chips: ["Services","Contact"] },
     { k: ["service","services","what do you do","mokada","mokakda","wada","work","offer","සේවා"],
-      a: "Here's what we do 😃<br>🎬 <b>Video editing</b><br>🎨 <b>Colour grading</b><br>🎵 <b>Audio enhancement</b><br>📷 <b>Photo editing</b><br>🖼 <b>Social media post design</b><br>🌐 <b>Basic web development</b><br><br>Pick one and I'll share the prices 👇",
-      s: "Hari hari! 😃 Api karanne:<br>🎬 <b>Video editing</b><br>🎨 <b>Colour grading</b><br>🎵 <b>Audio enhancement</b><br>📷 <b>Photo editing</b><br>🖼 <b>Social media post design</b><br>🌐 <b>Basic web development</b><br><br>Kamathi ekak thoranna, price eka kiyannam! 👇",
+      a: "Here's what we do 😃<br>🎬 <b>Video Editing</b><br>📷 <b>Photo Editing</b><br>🖼 <b>Social Media Post Design</b><br>🌐 <b>Basic Web Development</b><br><br>Pick one for prices 👇",
+      s: "Api karanne 😃<br>🎬 <b>Video Editing</b><br>📷 <b>Photo Editing</b><br>🖼 <b>Social Media Post Design</b><br>🌐 <b>Basic Web Development</b><br><br>Price balanna ekak thoranna 👇",
       chips: ["Video prices","Photo prices","Social post prices","Web prices"] },
     { k: ["video","reel","reels","tiktok","youtube","shorts","edit video","වීඩියෝ"],
       a: "<b>Video editing packages</b> 🎬✨<br>🎞 <b>Mini</b>: LKR 1,500 – 3,000 (up to 1 min, 1–2 days)<br>🎬 <b>Basic</b>: LKR 3,000 – 5,000 (up to 3 min, 1 revision)<br>🎥 <b>Standard</b>: LKR 5,000+ (up to 5 min, text/graphics, 2 revisions)",
       s: "Video edit nam hodama thaena awa! 🎬✨<br><br>🎞 <b>Mini</b>: LKR 1,500 – 3,000 (up to 1 min, 1–2 days)<br>🎬 <b>Basic</b>: LKR 3,000 – 5,000 (up to 3 min, 1 revision)<br>🎥 <b>Standard</b>: LKR 5,000+ (up to 5 min, text/graphics, 2 revisions)<br><br>Reels, TikTok, YouTube okkoma balaganna puluwan 😉",
       chips: ["How to order","Revisions","Delivery time"] },
     { k: ["photo","photos","retouch","retouching","background","picture","image edit","ෆොටෝ","පින්තූර"],
-      a: "<b>Photo editing packages</b> 📷✨<br>📷 <b>Starter</b>: LKR 1,500 – 2,500 (up to 5 photos)<br>🖼 <b>Pro</b>: LKR 3,000 – 5,000 (up to 10 photos, retouching)<br>✨ <b>Premium</b>: LKR 6,000+ (up to 20 photos, advanced edits)",
-      s: "Photo edit walata hari lassanata hadala denawa! 📷✨<br><br>📷 <b>Starter</b>: LKR 1,500 – 2,500 (up to 5 photos)<br>🖼 <b>Pro</b>: LKR 3,000 – 5,000 (up to 10 photos, retouching)<br>✨ <b>Premium</b>: LKR 6,000+ (up to 20 photos, advanced edits)",
+      a: "<b>Photo editing packages</b> 📷<br>✨ <b>Quick Fix</b>: LKR 300 – 800 / photo<br>📸 <b>Photo Bundle</b>: LKR 2,000 – 4,000 (up to 10 photos)<br>💎 <b>Pro Retouch</b>: LKR 1,500+ / photo",
+      s: "Photo edit packages 📷<br>✨ <b>Quick Fix</b>: LKR 300 – 800 / photo<br>📸 <b>Photo Bundle</b>: LKR 2,000 – 4,000 (photos 10 wenakan)<br>💎 <b>Pro Retouch</b>: LKR 1,500+ / photo",
       chips: ["How to order","Revisions"] },
     { k: ["social","post","posts","design","poster","flyer","banner","thumbnail","story","facebook","instagram"],
-      a: "<b>Social media design packages</b> 🎨🔥<br>📱 <b>Single post</b>: LKR 500 – 1,000<br>📅 <b>Monthly pack</b> (12 posts): LKR 6,000 – 9,000<br>🎯 <b>Brand pack</b> (20 posts + story templates): LKR 12,000+",
-      s: "Obe page ekata eye-catching posts hadamu! 🎨🔥<br><br>📱 <b>Single post</b>: LKR 500 – 1,000<br>📅 <b>Monthly pack</b> (12 posts): LKR 6,000 – 9,000<br>🎯 <b>Brand pack</b> (20 posts + story templates): LKR 12,000+",
+      a: "<b>Social media design packages</b> 🎨<br>🖼 <b>Single Post</b>: LKR 500 – 1,000<br>🎨 <b>Post Pack</b> (5 posts + stories): LKR 2,500 – 4,500<br>🚀 <b>Brand Boost</b> (up to 15 posts + stories): LKR 8,000+",
+      s: "Social media design packages 🎨<br>🖼 <b>Single Post</b>: LKR 500 – 1,000<br>🎨 <b>Post Pack</b> (posts 5 + stories): LKR 2,500 – 4,500<br>🚀 <b>Brand Boost</b> (posts 15 wenakan + stories): LKR 8,000+",
       chips: ["How to order","Delivery time"] },
     { k: ["web","website","websites","landing","web development","site","වෙබ්"],
-      a: "<b>Web development packages</b> 🌐😎<br>🌐 <b>Landing page</b>: LKR 15,000 – 25,000<br>💼 <b>Business site</b> (up to 5 pages): LKR 30,000 – 50,000<br>🚀 <b>Custom site</b>: LKR 60,000+",
-      s: "Website ekak one nam mama thiyenawa! 🌐😎<br><br>🌐 <b>Landing page</b>: LKR 15,000 – 25,000<br>💼 <b>Business site</b> (up to 5 pages): LKR 30,000 – 50,000<br>🚀 <b>Custom site</b>: LKR 60,000+",
+      a: "<b>Web development packages</b> 🌐<br>🌐 <b>Landing Page</b>: LKR 5,000 – 15,000<br>💼 <b>Business Site</b> (up to 5 pages): LKR 20,000 – 40,000<br>🚀 <b>Custom Site</b>: LKR 45,000+",
+      s: "Web development packages 🌐<br>🌐 <b>Landing Page</b>: LKR 5,000 – 15,000<br>💼 <b>Business Site</b> (pages 5 wenakan): LKR 20,000 – 40,000<br>🚀 <b>Custom Site</b>: LKR 45,000+",
       chips: ["How to order","Delivery time"] },
     { k: ["price","prices","package","packages","cost","how much","rate","rates","mila","salli","kiyada","keeyada","gana","charge","මිල","කීයද"],
       a: "Sure, let's talk prices! 💰 Which service do you need?",
       s: "Ow ow, price balamu! 💰 Obata mona service ekakada one?",
       chips: ["Video prices","Photo prices","Social post prices","Web prices"] },
-    { k: ["discount","christmas","offer","offers","cheap","less","adu","kapuma"],
-      a: "Any current offers are shown in the <a href='#packages'>Packages</a> section 🎄🎁 For a special price, message us on WhatsApp and we'll sort something out! 😊",
-      s: "Offers thiyenawanam page eke <a href='#packages'>Packages</a> section eke penenawa 🎄🎁 Special price ekak one nam WhatsApp eke kathakaranna, api balamu! 😊",
+    { k: ["discount","christmas","offers","cheap","less","adu","kapuma"],
+      a: "Our prices are in the <a href='#packages'>Packages</a> section. For a special quote, message us on WhatsApp 😊",
+      s: "Prices <a href='#packages'>Packages</a> section eke thiyenawa. Special quote ekak one nam WhatsApp eken message ekak danna 😊",
       chips: ["Contact","Packages & prices"] },
     { k: ["delivery","deliver","how long","time","days","ready","kiyak","dawas","kalaya"],
-      a: "⏱ Short video edits (Mini pack) take <b>1–2 days</b>. Bigger projects depend on the length and work involved, so message us on WhatsApp for an exact time 😉",
-      s: "⏱ Podi video edits (Mini pack) <b>dawas 1–2 k</b> athule denawa! Loku projects walata ganakam wenas wenawa, exact time ekak ahanna WhatsApp ekata message ekak danna 😉",
+      a: "⏱ <b>Mini video pack</b>: 1–2 days<br><b>Photo Quick Fix</b>: same day<br><b>Single post</b>: 1 day<br>For bigger projects, message us for the exact time.",
+      s: "⏱ <b>Mini video pack</b>: dawas 1–2<br><b>Photo Quick Fix</b>: eda dawasema<br><b>Single post</b>: dawas 1<br>Loku projects walata hari time eka ahanna message ekak danna.",
       chips: ["Contact"] },
     { k: ["revision","revisions","change","changes","fix","adjust"],
-      a: "✏️ Revisions depend on the package:<br>• Mini: 0<br>• Basic: 1<br>• Standard: 2<br>• Photo Pro: 2, Premium: 3",
-      s: "✏️ Revisions package ekata anuwa wenas wenawa:<br>• Mini: 0<br>• Basic: 1<br>• Standard: 2<br>• Photo Pro: 2, Premium: 3",
+      a: "✏️ Video (Mini / Basic / Standard): 0 / 1 / 2<br>Photo (Quick Fix / Bundle / Pro): 0 / 1 / 2<br>Social (Single / Pack / Boost): 0 / 1 / 2<br>Web (Landing / Business / Custom): 1 / 2 / 3",
+      s: "✏️ Video (Mini / Basic / Standard): 0 / 1 / 2<br>Photo (Quick Fix / Bundle / Pro): 0 / 1 / 2<br>Social (Single / Pack / Boost): 0 / 1 / 2<br>Web (Landing / Business / Custom): 1 / 2 / 3",
       chips: ["Packages & prices"] },
     { k: ["order","book","start","hire","buy","how to","ganna","oney","one","puluwan"],
       a: "Ordering is easy! 🎉<br><br>1️⃣ Pick a package<br>2️⃣ Message us on WhatsApp or use the contact form<br>3️⃣ Send your files &amp; details<br>4️⃣ We edit and deliver 🚀",
@@ -1179,32 +1167,11 @@ applyFilter("all", false);
   .cx-btn{position:fixed;right:25px;bottom:98px;z-index:8000;width:60px;height:60px;border:none;border-radius:50%;cursor:pointer;
     background:#0071e3;color:#fff;font-size:1.5rem;display:grid;place-items:center;
     box-shadow:0 4px 20px rgba(0,113,227,.45);transition:transform .3s,background .3s,box-shadow .3s;animation:cxPulse 2.4s infinite}
-  .cx-btn{ /* keep all your other properties; only the animation line changes */
-  animation:cxPulse 2.4s infinite, cxAppear .6s ease 1.4s backwards;
-}
-/* Chat button: smooth hover (pulse is now a separate ring) */
-.cx-btn{
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease !important;
-  animation:cxAppear .6s ease 1.4s backwards !important;   /* fade-in on load only */
-  will-change:transform;
-}
-.cx-btn::after{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  border:2px solid rgba(0,113,227,.6);pointer-events:none;
-  animation:cxRing 2.4s ease-out infinite;
-}
-@keyframes cxRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
-.cx-btn:hover{transform:scale(1.12);background:#0077ED;box-shadow:0 6px 25px rgba(0,113,227,.6)}
-.cx-btn:active{transform:scale(.95)}
-.cx-btn i{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.cx-btn:hover i{transform:rotate(-8deg) scale(1.08)}
-@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-  
-}
-@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-  @keyframes cxPulse{0%{box-shadow:0 0 0 0 rgba(0,113,227,.65)}70%{box-shadow:0 0 0 12px rgba(0,113,227,0)}100%{box-shadow:0 0 0 0 rgba(0,113,227,0)}}
-  .cx-btn{animation:cxPulse 2.4s infinite, cxAppear .6s ease 1.2s both}
-@keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  .cx-btn{animation:cxAppear .6s ease 1.4s backwards}
+  .cx-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,113,227,.6);pointer-events:none;animation:cxRing 2.4s ease-out infinite}
+  @keyframes cxRing{from{transform:scale(1);opacity:.8}to{transform:scale(1.55);opacity:0}}
+  @keyframes cxAppear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  .cx-btn:hover{transform:scale(1.12);background:#0077ED}
 
   .cx-panel{position:fixed;right:25px;bottom:170px;z-index:8000;width:350px;max-width:calc(100vw - 32px);height:490px;max-height:calc(100vh - 200px);
     display:flex;flex-direction:column;overflow:hidden;border:1px solid #2c2c2e;border-radius:18px;
