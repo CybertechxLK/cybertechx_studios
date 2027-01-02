@@ -1222,6 +1222,13 @@ applyFilter("all", false);
 <!-- CybertechX AI assistant -->
 <script src="chatbot.js" defer></script>
 <script>
+// Image drag කිරීම block කිරීම
+document.addEventListener('dragstart', function(e) {
+  if (e.target.tagName === 'IMG') {
+    e.preventDefault();
+  }
+});
+
 // Right-click menu එක block කිරීම
 document.addEventListener('contextmenu', function(e) {
   e.preventDefault();
@@ -1237,6 +1244,7 @@ document.addEventListener('keydown', function(e) {
     e.preventDefault();
   }
 });
+
 </script>
 
 <script>
