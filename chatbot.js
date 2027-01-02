@@ -3,6 +3,11 @@
    Packages and services are read from index.html, so edit prices there only.
    Never put API keys or passwords in this file: visitors can read it. */
 (() => {
+  // ===== Free AI chat =====
+  // Paste your Cloudflare Worker URL here (see worker/worker.js). Empty = keyword replies only.
+  const AI_URL = "https://cybertechx-ai.pramudithadenuwan47.workers.dev";
+  const history = [];
+
   // ===== Business details (edit here) =====
   const INFO = {
     wa: "94725345858",
@@ -203,6 +208,7 @@
   .cx-msgs::-webkit-scrollbar{width:6px}.cx-msgs::-webkit-scrollbar-thumb{background:#2a2466;border-radius:6px}
   .cx-m{max-width:86%;padding:.65rem .95rem;border-radius:16px;font-size:.92rem;line-height:1.5;font-weight:300;animation:cxIn .4s cubic-bezier(.2,.7,.2,1) both}
   .cx-m b{font-weight:600;color:#fff}
+  .cx-ai{white-space:pre-wrap;overflow-wrap:anywhere}
   .cx-m a{color:#c4b5fd;text-decoration:none;border-bottom:1px solid rgba(161,196,253,.4)}
   .cx-bot{align-self:flex-start;background:rgba(44,44,46,.55);border:1px solid #2a2466;border-bottom-left-radius:4px;color:#e5e5ea}
   .cx-me{align-self:flex-end;background:#6d4aff;color:#fff;font-weight:400;border-bottom-right-radius:4px;box-shadow:0 4px 14px rgba(109,74,255,.3)}
@@ -244,7 +250,7 @@
     </div>
     <div class="cx-msgs"></div>
     <form class="cx-form">
-      <input class="cx-in" placeholder="Ask about prices, services..." maxlength="200" autocomplete="off">
+      <input class="cx-in" placeholder="Ask about prices, services..." maxlength="500" autocomplete="off">
       <button class="cx-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
     </form>`;
   document.body.append(btn, panel);
@@ -284,14 +290,42 @@
     add(text, "me", true);
     if (!fromChip) lang = detectLang(text);
     const typing = add('<span class="cx-typing"><i></i><i></i><i></i></span>', "bot");
-    setTimeout(() => {
+    history.push({ role: "user", text });
+
+    // show the start of a long answer, not its end
+    const show = (bubble, reply) => {
+      history.push({ role: "model", text: reply });
+      msgs.scrollTop = bubble.offsetTop - msgs.offsetTop - 10;
+    };
+    // built-in replies: used for the quick buttons, and when the AI is unavailable
+    const local = () => {
       typing.remove();
       const r = answer(fromChip ? CHIP[text] || text : text);
       const bubble = add(r.html, "bot");
       chips(r.chips);
-      // show the start of a long answer, not its end
-      msgs.scrollTop = bubble.offsetTop - msgs.offsetTop - 10;
-    }, 550);
+      show(bubble, bubble.textContent);
+    };
+    if (fromChip || !AI_URL) return void setTimeout(local, 550);
+
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    fetch(AI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-10) }),
+      signal: stop.signal
+    })
+      .then(res => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+      .then(data => {
+        if (!data.reply) throw new Error("empty reply");
+        typing.remove();
+        // AI text is added as plain text, never as HTML
+        const bubble = add(data.reply, "bot", true);
+        bubble.classList.add("cx-ai");
+        show(bubble, data.reply);
+      })
+      .catch(local)
+      .finally(() => clearTimeout(timer));
   }
 
   const open = () => {
