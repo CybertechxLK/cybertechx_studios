@@ -7,8 +7,9 @@ const ALLOWED = [
   "https://cybertechxlk.github.io"
 ];
 const MODEL = "gemini-3.8-flash";
-// Packages and prices are read from the pushed index.html, so there is one place to edit them.
-const PAGE = "https://raw.githubusercontent.com/CybertechxLK/cybertechx_studios/main/index.html";
+// Details are read from the pushed pages, so there is one place to edit them.
+const REPO = "https://raw.githubusercontent.com/CybertechxLK/cybertechx_studios/main/";
+const PAGES = ["index.html", "about.html"];
 
 const RULES = `You are CybertechX AI, the official digital assistant of CybertechX LK.
 Be friendly, respectful and natural, with a few emojis. Keep answers short unless asked for detail.
@@ -21,9 +22,9 @@ Reply in plain text without Markdown.
 Contact: WhatsApp https://wa.me/94725345858 , email pramudithadenuwan@yahoo.com
 Founder: Pramuditha Denuwan, Sri Lankan tech creator, video editor and graphic designer.`;
 
-async function siteText() {
-  const res = await fetch(PAGE, { cf: { cacheTtl: 300, cacheEverything: true } });
-  if (!res.ok) return "(website text unavailable)";
+async function pageText(file) {
+  const res = await fetch(REPO + file, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!res.ok) return "(" + file + " unavailable)";
   return (await res.text())
     .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, " ")
     .replace(/<br\s*\/?>|<\/(p|div|h\d|li)>/gi, "\n")
@@ -31,6 +32,11 @@ async function siteText() {
     .replace(/[ \t]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")
     .slice(0, 14000);
+}
+
+async function siteText() {
+  const texts = await Promise.all(PAGES.map(pageText));
+  return PAGES.map((file, i) => "--- " + file + " ---\n" + texts[i]).join("\n");
 }
 
 export default {
